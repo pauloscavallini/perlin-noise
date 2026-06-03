@@ -9,13 +9,18 @@ export type PartObject = typeof(setmetatable({}, PartCreator)) & {
 
 function PartCreator.new(position: Vector3): PartObject
     local self = setmetatable({}, PartCreator)
-	
+
+    local noise: number = math.clamp(math.noise(math.sqrt(position.X * position.Z)), 0, 1)
+    -- local noise: number = math.noise(math.cos(position.X + position.Z))
+
+    local colorNoise: number = math.clamp(noise, 0, 1)
+
     self._model = Instance.new("Part")
     self._model.Parent = workspace
     self._model.Size = Vector3.new(1, 1, 1)
-	self._model.Position = position + Vector3.new(0, math.noise(math.log(position.X + position.Z)) * 10, 0)
+	self._model.Position = position + Vector3.new(0, noise, 0)
 	self._model.Anchored = true
-	self._model.Color = Color3.new(0, self._model.Position.Y / 10, 0)
+	self._model.Color = Color3.new(colorNoise, colorNoise, colorNoise)
 
 
     return self

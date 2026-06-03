@@ -7,7 +7,9 @@ NoiseGenerator.__index = NoiseGenerator
 
 local START_POSITION: Vector3 = Vector3.new(0, 5, 0)
 
-export type grid = typeof(setmetatable({}, NoiseGenerator)) & { content: {BasePart}, axis: Vector2 }
+type GridData = { content: {PartCreator.PartObject}, axis: Vector2 }
+
+export type grid = typeof(setmetatable({} :: GridData, NoiseGenerator))
 
 function NoiseGenerator.new(axis: Vector2): grid
     assert(axis, "Must provide axis: Vector2")
@@ -15,7 +17,7 @@ function NoiseGenerator.new(axis: Vector2): grid
     local self = setmetatable({
         content = {},
         axis = axis
-    }, NoiseGenerator)
+    }, NoiseGenerator) :: grid
 
     return self
 end
